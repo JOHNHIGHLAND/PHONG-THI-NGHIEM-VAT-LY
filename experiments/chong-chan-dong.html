@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0639c8">
+  <title>Chống chấn động · RMA Physics Lab</title>
+  <link rel="icon" href="../assets/rma-logo.png">
+  <link rel="stylesheet" href="chong-chan-dong.css">
+</head>
+<body data-page="chong-chan-dong">
+<header class="site-header">
+  <div class="brand-wrap">
+    <a class="brand" href="../index.html">
+      <img src="../assets/rma-logo.png" alt="RMA Club">
+      <span><b>RMA PHYSICS LAB</b><small>Robotic – Math Application Club Thong Linh · Since 2024</small></span>
+    </a>
+    <div class="header-tools"><a class="source-link" href="../ma-nguon.html">💻 Mã nguồn</a><a class="source-link" href="../index.html">⌂ Trang chủ</a></div>
+  </div>
+  <nav class="project-tabs" aria-label="Toàn bộ dự án thí nghiệm">
+    <a class="home-tab" href="../index.html">⌂ Trang chủ</a>
+    <a data-page="dao-dong-dieu-hoa" href="dao-dong-dieu-hoa.html">01 · Dao động điều hòa</a><a data-page="con-lac-don" href="con-lac-don.html">02 · Con lắc đơn</a><a data-page="lo-xo" href="lo-xo.html">03 · Hệ lò xo – khối lượng</a><a data-page="cong-huong" href="cong-huong.html">04 · Cộng hưởng cơ</a><a data-page="roi-tu-do" href="roi-tu-do.html">05 · Rơi tự do</a><a data-page="nem-xien" href="nem-xien.html">06 · Ném xiên</a><a data-page="va-cham" href="va-cham.html">07 · Va chạm 1D</a><a data-page="song-co" href="song-co.html">08 · Sóng cơ</a><a data-page="dinh-luat-ohm" href="dinh-luat-ohm.html">09 · Định luật Ohm</a><a data-page="khuc-xa" href="khuc-xa.html">10 · Khúc xạ ánh sáng</a><a data-page="chong-chan-dong" class="active" href="chong-chan-dong.html">11 · Chống chấn động</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">RMA PHYSICS LAB · MÔ PHỎNG TƯƠNG TÁC</div>
+    <h1>Chống chấn động</h1>
+    <p>Thiết kế mô hình chống rung bằng khối lượng – lò xo – giảm chấn, theo dõi cộng hưởng và cách ly rung.</p>
+    <div class="chips"><span>🖱 Kéo bằng chuột</span><span>◉ Click để tương tác</span><span>↕ Lăn chuột</span><span>⌨ Space / R</span></div>
+  </section>
+<section class="grid">
+<div class="panel controls-panel"><h2>🛡 Thiết kế chống chấn động</h2><div class="controls"><div class="control"><label>Khối lượng m <output id="mOut"></output></label><input id="mass" type="range" min="0.5" max="8" step="0.1" value="1.5"></div><div class="control"><label>Độ cứng k <output id="kOut"></output></label><input id="stiffness" type="range" min="20" max="700" step="5" value="160"></div><div class="control"><label>Giảm chấn c <output id="cOut"></output></label><input id="damping" type="range" min="0" max="80" step="0.5" value="8"></div><div class="control"><label>Biên độ nền Y <output id="yOut"></output></label><input id="baseAmp" type="range" min="0" max="40" value="12"></div><div class="control"><label>Tần số nền f <output id="fOut"></output></label><input id="frequency" type="range" min="0.1" max="10" step="0.05" value="2"></div><div class="preset-row"><button data-preset="foam">🟢 Mút xốp</button><button data-preset="rubber">🔵 Cao su</button><button data-preset="damper">🟣 Lò xo + giảm chấn</button></div></div><div class="actions"><button id="runBtn">▶ Chạy</button><button id="pauseBtn" class="secondary">Ⅱ Dừng</button><button id="impulseBtn">⚡ Va chạm</button><button id="resetBtn" class="secondary">↺ Đặt lại</button></div><div class="mouse-help"><b>Chuột:</b> kéo vật mẫu để tạo li độ · kéo nền để đổi Y · lăn đổi f · click chạy/dừng · double-click reset.</div></div>
+<div class="panel lab-panel"><div class="lab-head"><h2>🛡 VIBRA SHIELD</h2><span class="live" id="protection">Tốt</span></div><canvas id="labCanvas" width="1100" height="560"></canvas><div class="stats"><div class="stat"><span>f₀ riêng</span><b id="naturalFreq">—</b></div><div class="stat"><span>r = f/f₀</span><b id="ratio">—</b></div><div class="stat"><span>Truyền rung</span><b id="transmissibility">—</b></div><div class="stat"><span>Giảm rung</span><b id="rReduction">—</b></div></div></div></section>
+<section class="science">
+  <article class="panel">
+    <div class="lab-head"><h2>📈 Đáp ứng & cách ly rung</h2><span class="live">ĐỒ THỊ</span></div>
+    <canvas id="chartCanvas" width="1100" height="400"></canvas>
+  </article>
+  <article class="panel">
+    <h2>📊 Phân tích thiết kế</h2>
+    <div class="stats">
+      <div class="stat"><span>Tần số riêng</span><b id="rFn">—</b></div>
+      <div class="stat"><span>Tỷ số tần số</span><b id="rRatio">—</b></div>
+      <div class="stat"><span>Hệ số truyền</span><b id="rT">—</b></div>
+      <div class="stat"><span>Giảm rung</span><b id="rReduction">—</b></div>
+    </div>
+    <div class="risk" id="riskBox">✓ Đang ở vùng vận hành tương đối an toàn.</div>
+    <p id="advice">Điều chỉnh m, k và c để đưa hệ ra xa vùng cộng hưởng.</p>
+  </article>
+</section>
+<section class="science">
+  <article class="panel"><h2>🔬 Nguyên lí</h2><p>Hệ gồm khối lượng m, lò xo k và giảm chấn c. Mục tiêu là hấp thụ năng lượng dao động và hạn chế truyền rung từ nền lên vật mẫu.</p><div class="formula">f₀ = 1/(2π) · √(k/m)</div><div class="formula">T = √[1 + (2ζr)²] / √[(1-r²)² + (2ζr)²]</div></article>
+  <article class="panel"><h2>🧪 Thử thách STEM</h2><ol><li>Đặt nền rung 2 Hz.</li><li>So sánh mút xốp, cao su và giảm chấn.</li><li>Tìm vùng gần cộng hưởng.</li><li>Dùng ⚡ Va chạm và quan sát dao động tắt dần.</li></ol></article>
+</section>
+</main>
+<div class="footer"><b>RMA PHYSICS LAB</b> · Robotic – Math Application Club Thong Linh · Since 2024 · Phòng thí nghiệm Vật lí ảo</div>
+<script src="chong-chan-dong.js"></script>
+</body>
+</html>

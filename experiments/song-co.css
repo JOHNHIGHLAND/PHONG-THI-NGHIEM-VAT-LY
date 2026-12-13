@@ -1,0 +1,334 @@
+:root {
+    --blue:#0639c8;
+    --blue2:#0d4fe7;
+    --ink:#0a1c3d;
+    --muted:#5e6e89;
+    --bg:#f4f8ff;
+    --card:#fff;
+    --line:#d9e3f5;
+    --cyan:#4de1ff;
+    --gold:#ffd166
+}
+* {
+    box-sizing:border-box
+}
+html {
+    scroll-behavior:smooth
+}
+body {
+    margin:0;
+    background:radial-gradient(circle at 20% 0%,#e8f0ff,transparent 34%),var(--bg);
+    color:var(--ink);
+    font-family:Inter,Segoe UI,Arial,sans-serif
+}
+.site-header {
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:#fffdfcf5;
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 8px 30px #062d7810
+}
+.brand-wrap {
+    max-width:1500px;
+    margin:auto;
+    padding:12px 20px 8px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px
+}
+.brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    text-decoration:none;
+    color:var(--blue);
+    min-width:260px
+}
+.brand img {
+    width:48px;
+    height:48px;
+    object-fit:contain
+}
+.brand b {
+    display:block;
+    font-size:18px;
+    letter-spacing:.8px
+}
+.brand small {
+    display:block;
+    color:#687894;
+    font-size:11px;
+    margin-top:3px
+}
+.source-link {
+    padding:10px 14px;
+    border-radius:12px;
+    background:#edf3ff;
+    color:var(--blue);
+    font-weight:800;
+    text-decoration:none;
+    border:1px solid #cbdcff;
+    white-space:nowrap
+}
+.project-tabs {
+    max-width:1500px;
+    margin:auto;
+    padding:0 20px 10px;
+    display:flex;
+    gap:7px;
+    overflow-x:auto;
+    scrollbar-width:thin
+}
+.project-tabs a {
+    flex:0 0 auto;
+    text-decoration:none;
+    color:#294264;
+    background:#f2f6fc;
+    border:1px solid #d7e2f2;
+    padding:8px 11px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:700;
+    transition:.2s
+}
+.project-tabs a:hover,.project-tabs a.active {
+    background:var(--blue);
+    color:#fff;
+    border-color:var(--blue);
+    transform:translateY(-1px)
+}
+.project-tabs .home-tab {
+    background:#e8f0ff;
+    color:var(--blue)
+}
+main {
+    max-width:1500px;
+    margin:auto;
+    padding:28px 20px 60px
+}
+.hero {
+    background:linear-gradient(135deg,#06258d 0%,#0639c8 50%,#1764ed 100%);
+    color:#fff;
+    border-radius:26px;
+    padding:32px;
+    box-shadow:0 24px 70px #0639c82b;
+    position:relative;
+    overflow:hidden
+}
+.hero:after {
+    content:"";
+    position:absolute;
+    width:360px;
+    height:360px;
+    border-radius:50%;
+    background:#ffffff14;
+    right:-100px;
+    top:-180px
+}
+.eyebrow {
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:900;
+    opacity:.82
+}
+.hero h1 {
+    font-size:clamp(34px,5vw,62px);
+    margin:10px 0 8px;
+    letter-spacing:-2px
+}
+.hero p {
+    max-width:900px;
+    font-size:16px;
+    line-height:1.65;
+    margin:0;
+    color:#e8f0ff
+}
+.chips {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:18px
+}
+.chips span {
+    border:1px solid #ffffff40;
+    background:#ffffff14;
+    border-radius:999px;
+    padding:8px 12px;
+    font-size:12px
+}
+.grid {
+    display:grid;
+    grid-template-columns:340px 1fr;
+    gap:18px;
+    margin-top:18px
+}
+.panel {
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:22px;
+    box-shadow:0 12px 40px #153b7b0e;
+    padding:20px
+}
+.controls-panel {
+    align-self:start;
+    position:sticky;
+    top:126px
+}
+.controls {
+    display:grid;
+    gap:17px
+}
+.control label {
+    display:flex;
+    justify-content:space-between;
+    font-weight:800;
+    font-size:13px;
+    margin-bottom:8px
+}
+.control output {
+    color:var(--blue)
+}
+input[type=range] {
+    width:100%;
+    accent-color:var(--blue)
+}
+.mouse-help {
+    margin-top:18px;
+    padding:14px;
+    border-radius:15px;
+    background:#f2f6ff;
+    border:1px solid #dce7fb;
+    color:#52637f;
+    font-size:13px;
+    line-height:1.6
+}
+.actions {
+    display:flex;
+    gap:9px;
+    margin-top:16px
+}
+.actions button {
+    flex:1;
+    border:0;
+    border-radius:12px;
+    padding:11px 12px;
+    font-weight:800;
+    cursor:pointer;
+    background:var(--blue);
+    color:white
+}
+.actions .secondary {
+    background:#eaf0fb;
+    color:#244164
+}
+.lab-panel {
+    min-width:0
+}
+.lab-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px
+}
+.lab-head h2 {
+    margin:0;
+    font-size:19px
+}
+.live {
+    font-size:11px;
+    font-weight:900;
+    color:#087f56;
+    background:#e4faef;
+    padding:7px 9px;
+    border-radius:999px
+}
+.lab-panel canvas {
+    width:100%;
+    height:auto;
+    display:block;
+    margin-top:14px;
+    border-radius:16px;
+    background:#071a43;
+    cursor:crosshair
+}
+.hint {
+    font-size:12px;
+    color:#6b7b94;
+    margin-top:10px
+}
+.stats {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:10px;
+    margin-top:13px
+}
+.stat {
+    background:#f5f8fe;
+    border:1px solid #e0e8f7;
+    border-radius:13px;
+    padding:11px
+}
+.stat span {
+    display:block;
+    color:#71819a;
+    font-size:11px
+}
+.stat b {
+    display:block;
+    margin-top:4px;
+    color:var(--blue);
+    font-size:17px
+}
+.science {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:18px
+}
+.formula {
+    background:#061f75;
+    color:#fff;
+    border-radius:13px;
+    padding:13px;
+    font-family:Georgia,serif;
+    font-size:18px;
+    margin:12px 0
+}
+.note {
+    color:#667792;
+    line-height:1.6
+}
+.footer {
+    max-width:1500px;
+    margin:auto;
+    padding:20px;
+    color:#6d7c94;
+    font-size:12px;
+    text-align:center
+}
+@media(max-width:900px) {
+    .grid,.science {
+        grid-template-columns:1fr
+    }
+    .controls-panel {
+        position:static
+    }
+    .brand-wrap {
+        align-items:flex-start
+    }
+    .source-link {
+        font-size:12px
+    }
+    .hero {
+        padding:25px
+    }
+    .project-tabs {
+        padding-bottom:9px
+    }
+}
+/* Kiểu riêng cho thí nghiệm: song-co */
+
+.header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}

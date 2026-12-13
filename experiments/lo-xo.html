@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0639c8">
+  <title>Hệ lò xo – khối lượng · RMA Physics Lab</title>
+  <link rel="icon" href="../assets/rma-logo.png">
+  <link rel="stylesheet" href="lo-xo.css">
+</head>
+<body data-page="lo-xo">
+<header class="site-header">
+  <div class="brand-wrap">
+    <a class="brand" href="../index.html">
+      <img src="../assets/rma-logo.png" alt="RMA Club">
+      <span><b>RMA PHYSICS LAB</b><small>Robotic – Math Application Club Thong Linh · Since 2024</small></span>
+    </a>
+    <div class="header-tools"><a class="source-link" href="../ma-nguon.html">💻 Mã nguồn</a><a class="source-link" href="../index.html">⌂ Trang chủ</a></div>
+  </div>
+  <nav class="project-tabs" aria-label="Toàn bộ dự án thí nghiệm">
+    <a class="home-tab" href="../index.html">⌂ Trang chủ</a>
+    <a data-page="dao-dong-dieu-hoa" href="dao-dong-dieu-hoa.html">01 · Dao động điều hòa</a><a data-page="con-lac-don" href="con-lac-don.html">02 · Con lắc đơn</a><a data-page="lo-xo" class="active" href="lo-xo.html">03 · Hệ lò xo – khối lượng</a><a data-page="cong-huong" href="cong-huong.html">04 · Cộng hưởng cơ</a><a data-page="roi-tu-do" href="roi-tu-do.html">05 · Rơi tự do</a><a data-page="nem-xien" href="nem-xien.html">06 · Ném xiên</a><a data-page="va-cham" href="va-cham.html">07 · Va chạm 1D</a><a data-page="song-co" href="song-co.html">08 · Sóng cơ</a><a data-page="dinh-luat-ohm" href="dinh-luat-ohm.html">09 · Định luật Ohm</a><a data-page="khuc-xa" href="khuc-xa.html">10 · Khúc xạ ánh sáng</a><a data-page="chong-chan-dong" href="chong-chan-dong.html">11 · Chống chấn động</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">RMA PHYSICS LAB · MÔ PHỎNG TƯƠNG TÁC</div>
+    <h1>Hệ lò xo – khối lượng</h1>
+    <p>Khảo sát dao động của hệ lò xo, tần số riêng và năng lượng.</p>
+    <div class="chips"><span>🖱 Kéo bằng chuột</span><span>◉ Click để tương tác</span><span>↕ Lăn chuột</span><span>⌨ Space / R</span></div>
+  </section>
+<section class="grid">
+<div class="panel controls-panel"><h2>⚙ Điều khiển</h2><div class="controls"><div class="control"><label>Khối lượng m <output id="mo"></output></label><input id="m" type="range" min="0.5" max="5" step="0.1" value="2"></div><div class="control"><label>Độ cứng k <output id="ko"></output></label><input id="k" type="range" min="5" max="80" value="30"></div><div class="control"><label>Biên độ <output id="Ao"></output></label><input id="A" type="range" min="20" max="120" value="70"></div></div><div class="mouse-help"><b>Chuột:</b> kéo vật đỏ để đổi li độ · lăn đổi k · click chạy/dừng.</div><div class="actions"><button id="run">▶ Chạy / Tạm dừng</button><button class="secondary" id="reset">↺ Đặt lại</button></div></div>
+<div class="panel lab-panel"><div class="lab-head"><h2>🔬 Lò xo & vật nặng</h2><span class="live" id="status">ĐANG CHẠY</span></div><canvas id="lab" width="1100" height="560"></canvas><div class="stats" id="stats"></div></div></section>
+</main>
+<div class="footer"><b>RMA PHYSICS LAB</b> · Robotic – Math Application Club Thong Linh · Since 2024 · Phòng thí nghiệm Vật lí ảo</div>
+<script src="lo-xo.js"></script>
+</body>
+</html>
